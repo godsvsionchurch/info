@@ -17,8 +17,11 @@ const Notices: React.FC<IProps> = ({ chosenCategoryKey, data, language }) => (
             marginBottom: 1,
         }}
     >
-        {data[chosenCategoryKey][language].contents!.map((content) => (
-            <Card key={content.item_name} sx={{ margin: 1, padding: 1 }}>
+        {data[chosenCategoryKey][language].contents!.map((content, rowIndex) => (
+            <Card
+                key={`${chosenCategoryKey}:${rowIndex}`}
+                sx={{ margin: 1, padding: 1 }}
+            >
                 <Typography
                     gutterBottom
                     variant="body1"
